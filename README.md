@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ralla POS — Store Catalog Site
 
-## Getting Started
+Companion website to the Ralla POS Flutter app (`../RallaPos`). Read-only:
+browses the store's product catalog and displays hosted e-receipt pages
+texted to customers after a sale. **No online purchasing, no payment** — see
+`../RallaPos/docs/deferred.md` for why (that's a deliberate scope boundary,
+not a missing feature).
 
-First, run the development server:
+Pages: `/` (landing), `/store` (catalog with search/filter/sort), `/about`,
+`/philosophy`, `/contact`, `/receipt/[id]`. Light and dark themes (metallic
+cyan/white and metallic purple/near-black), Playfair Display + Inter,
+`framer-motion` animations throughout. See `PROGRESS.md` for the full build
+history and what's still left before this is production-ready (it isn't
+deployed yet, and several pages have placeholder copy).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Data source
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Reads two Firestore collections directly from the browser (Firebase JS SDK,
+no backend/Admin SDK):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `public_products` / `categories` — the catalog (`/`)
+- `public_receipts/{saleId}` — one doc per completed sale (`/receipt/[id]`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+These are written by the Flutter app (`SyncSerializer.publicProduct()` in
+`sync_serializers.dart`, `PublicReceiptService` in
+`public_receipt_service.dart`) and are deliberately narrower than the
+internal `products`/`sales`/`sale_items` collections — no cost price, exact
+stock counts, staff ids, or customer PII beyond a first name. See
+`../RallaPos/firestore.rules` for the security rules that allow these two
+collections (and only these) to be read without authentication, and
+`../RallaPos/docs/public-website.md` for the full contract.
 
-## Learn More
+## Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Copy `.env.local.example` to `.env.local` and fill in the same Firebase
+   **Web app** config baked into the Flutter app's `dart_define.json` (Project
+   Settings > General > Your apps, in the Firebase console).
+2. `npm install`
+3. `npm run dev` — http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Point your Vercel project at this repo/folder; no server-side secrets are
+needed since all reads happen client-side against Firestore's public rules.
