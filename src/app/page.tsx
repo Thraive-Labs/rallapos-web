@@ -53,7 +53,7 @@ export default function HomePage() {
   );
 }
 
-const marqueeWords = ["Curated Quality", "Trusted Service", "Locally Rooted", "10+ Years Strong"];
+const marqueeWords = ["Curated Quality", "Trusted Service", "Locally Rooted", "Customer Favorite"];
 
 function Hero() {
   return (
@@ -75,7 +75,7 @@ function Hero() {
       </div>
 
       <div className="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-y-20 lg:gap-16 items-start">
-        <div className="relative lg:col-span-5 min-w-0">
+        <div className="relative lg:col-span-5 min-w-0 lg:pt-4">
           <span
             aria-hidden
             className="pointer-events-none select-none absolute -left-6 -top-16 font-display text-[11rem] leading-none text-foreground/[0.04] sm:text-[13rem]"
@@ -185,7 +185,7 @@ function Hero() {
               ))}
             </div>
             <span className="text-[11px] sm:text-xs tracking-[0.05em] text-muted whitespace-normal sm:whitespace-nowrap">
-              Trusted by 1000+ customers &middot; 10+ years
+              Trusted by 1000+ customers
             </span>
           </motion.div>
         </div>
@@ -251,7 +251,7 @@ function StatsSection() {
     <section className="max-w-6xl mx-auto px-6 py-16 border-y border-line">
       <Stats
         items={[
-          { value: "10+", label: "Years in Business" },
+          { value: "5★", label: "Customer Rated" },
           { value: "500+", label: "Products Stocked" },
           { value: "1000+", label: "Happy Customers" },
           { value: "100%", label: "Locally Rooted" },
@@ -375,9 +375,9 @@ const testimonials = [
   },
   {
     quote:
-      "My family has been shopping here for years. It feels less like a transaction and more like visiting people you trust.",
+      "My whole family shops here. It feels less like a transaction and more like visiting people you trust.",
     name: "S. Jayawardena",
-    role: "Long-time Customer",
+    role: "Valued Customer",
   },
 ];
 

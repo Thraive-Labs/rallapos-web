@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 const stats = [
-  { value: "10+", label: "Years in Business" },
+  { value: "5★", label: "Customer Rated" },
   { value: "500+", label: "Products Stocked" },
   { value: "1000+", label: "Happy Customers" },
   { value: "100%", label: "Locally Rooted" },
@@ -53,8 +53,8 @@ export default function AboutPage() {
               you&rsquo;d want to be treated yourself.
             </p>
             <p>
-              Over the years, that idea hasn&rsquo;t changed, even as the shelves
-              have grown. We&rsquo;ve stayed a place where you&rsquo;re greeted by
+              That idea hasn&rsquo;t changed as we&rsquo;ve grown. We&rsquo;ve
+              stayed a place where you&rsquo;re greeted by
               name, where questions get honest answers, and where the person who
               sold you something is still around if you ever need to ask about it
               again.

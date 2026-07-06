@@ -6,11 +6,11 @@ export const siteConfig = {
   storeName: process.env.NEXT_PUBLIC_STORE_NAME ?? "Ralla Enterprises",
   tagline:
     process.env.NEXT_PUBLIC_STORE_TAGLINE ??
-    "Curated goods, uncompromising quality.",
+    "Fine fragrance, skincare, and beauty — curated with care.",
   description:
     process.env.NEXT_PUBLIC_STORE_DESCRIPTION ??
-    "A trusted destination for quality products, sourced with care and served with a personal touch.",
-  address: process.env.NEXT_PUBLIC_STORE_ADDRESS ?? "Colombo, Sri Lanka",
+    "A trusted destination for fine perfumes, skincare, and cosmetics — thoughtfully sourced, beautifully presented, and served with a personal touch.",
+  address: process.env.NEXT_PUBLIC_STORE_ADDRESS ?? "Kandy, Sri Lanka",
   phone: process.env.NEXT_PUBLIC_STORE_PHONE ?? "",
   hours: process.env.NEXT_PUBLIC_STORE_HOURS ?? "Open daily · 9:00 AM – 8:00 PM",
 };
